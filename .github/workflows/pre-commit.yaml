@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   pre-commit:
-    uses: EpiAware/.github/.github/workflows/format-check.yml@2c7ce73459772f11dad46ac7f456e35f0d296faf
+    uses: EpiAware/.github/.github/workflows/format-check.yml@59ec75be81cbc2cf83d9cb172bf22e29e1391a91
     # Pin the CI formatter to the same version as the local pre-commit hook and
     # the isolated formatter env (single source: `2.10.1`).
     # Without this the shared workflow installs its own default and reformats
