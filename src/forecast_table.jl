@@ -150,7 +150,7 @@ target (e.g. `:location`, `:horizon`, `:target_date`).
 
 # Example
 
-```@example
+```jldoctest
 using ForecastEnsembles, DataFrames
 df = DataFrame(
     location = "A", horizon = 1,
@@ -161,6 +161,12 @@ df = DataFrame(
 )
 ft = ForecastTable(df; task_id_cols = [:location, :horizon])
 task_id_cols(ft)
+
+# output
+
+2-element Vector{Symbol}:
+ :location
+ :horizon
 ```
 """
 task_id_cols(ft::ForecastTable) = ft.task_id_cols
@@ -176,7 +182,7 @@ The distinct model identifiers present in `ft`, taken from its model-id column.
 
 # Example
 
-```@example
+```jldoctest
 using ForecastEnsembles, DataFrames
 df = DataFrame(
     location = "A", horizon = 1,
@@ -187,6 +193,13 @@ df = DataFrame(
 )
 ft = ForecastTable(df; task_id_cols = [:location, :horizon])
 model_ids(ft)
+
+# output
+
+3-element Vector{String}:
+ "m1"
+ "m2"
+ "m3"
 ```
 """
 model_ids(ft::ForecastTable) = unique(ft.data[!, ft.model_id_col])
@@ -203,7 +216,7 @@ since most ensemble methods are defined on a single type at a time.
 
 # Examples
 
-```@example
+```jldoctest
 using ForecastEnsembles, DataFrames
 df = DataFrame(
     location = "A", horizon = 1,
@@ -214,6 +227,10 @@ df = DataFrame(
 )
 ft = ForecastTable(df; task_id_cols = [:location, :horizon])
 output_type(ft)
+
+# output
+
+:quantile
 ```
 """
 function output_type(ft::ForecastTable)

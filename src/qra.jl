@@ -56,7 +56,7 @@ adds across-quantile monotonicity constraints when `per_quantile_weights = true`
   plus an `:observed` column with the realised value.
 
 # Examples
-```@example
+```jldoctest
 using ForecastEnsembles, DataFrames, Random, Distributions
 rng = MersenneTwister(1)
 n = 60; levels = [0.1, 0.5, 0.9]
@@ -70,7 +70,14 @@ for (mid, pred) in (("m1", y .+ 0.3 .* randn(rng, n)), ("m2", y .+ randn(rng, n)
 end
 train = ForecastTable(reduce(vcat, rows); task_id_cols = [:t])
 obs = DataFrame(t = 1:n, observed = y)
-fit(QRA(; enforce_normalisation = true, intercept = false), train, obs)
+fitted = fit(QRA(; enforce_normalisation = true, intercept = false), train, obs)
+round.(DataFrame(weights(fitted)).weight; digits = 2)
+
+# output
+
+2-element Vector{Float64}:
+ 0.95
+ 0.05
 ```
 """
 function fit(m::QRA, training::ForecastTable, observations::AbstractDataFrame)

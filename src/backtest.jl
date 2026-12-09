@@ -60,7 +60,7 @@ combine(groupby(res, :scheme), :score => mean => :mean_score)
 
 # Examples
 
-```@example
+```jldoctest
 using ForecastEnsembles, DataFrames, Random, Statistics
 rng = MersenneTwister(1)
 T = 12; K = 40
@@ -84,7 +84,12 @@ function mae(ens, o)
     return mean(per.e)
 end
 
-backtest(ft, obs, schemes; time_col = :t, min_train = 6, score_fn = mae)
+res = backtest(ft, obs, schemes; time_col = :t, min_train = 6, score_fn = mae)
+size(res)
+
+# output
+
+(12, 3)
 ```
 """
 function backtest(

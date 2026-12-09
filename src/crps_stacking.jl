@@ -181,7 +181,7 @@ Apply CRPS-stacked weights to a (sample-typed) forecast table. Equivalent to
 - `rng`: random number generator used for resampling; defaults to `default_rng()`.
 
 # Example
-```@example
+```jldoctest
 using ForecastEnsembles, DataFrames, Random
 rng = MersenneTwister(1)
 T = 20; K = 50
@@ -195,7 +195,13 @@ for (mid, s) in (("m1", (y, r) -> y .+ randn(r, K)), ("m2", (y, r) -> 3 .* randn
 end
 ft = ForecastTable(reduce(vcat, rows); task_id_cols = [:t])
 fitted = fit(CRPSStacking(), ft, obs)
-combine(ft, fitted)
+ens = combine(ft, fitted)
+model_ids(ens)
+
+# output
+
+1-element Vector{String}:
+ "hub-ensemble"
 ```
 """
 function combine(ft::ForecastTable, m::FittedCRPSStacking; rng::AbstractRNG = default_rng())
