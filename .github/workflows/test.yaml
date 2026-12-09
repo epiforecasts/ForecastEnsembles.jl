@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   test:
-    uses: EpiAware/.github/.github/workflows/tests.yml@59ec75be81cbc2cf83d9cb172bf22e29e1391a91
+    uses: EpiAware/.github/.github/workflows/tests.yml@b29a7aeab5f1b5f82202e21a9e26715b304ffffb
     # The kit requires Julia >= 1.11, so LTS (1.10) is dropped; test the 1.11
     # floor, the current release, and pre.
     with:
@@ -22,7 +22,7 @@ jobs:
     secrets: inherit  # pragma: allowlist secret
 
   downgrade-compat:
-    uses: EpiAware/.github/.github/workflows/downgrade.yml@59ec75be81cbc2cf83d9cb172bf22e29e1391a91
+    uses: EpiAware/.github/.github/workflows/downgrade.yml@b29a7aeab5f1b5f82202e21a9e26715b304ffffb
     # Run the downgrade suite on the 1.11 floor (the default 1.10 is unsupported).
     with:
       julia_version: '1.11'
