@@ -32,7 +32,7 @@ aligned across models — use [`MixtureEnsemble`](@ref) there).
 
 # Example
 
-```@example
+```jldoctest
 using ForecastEnsembles, DataFrames
 df = DataFrame(
     model_id = string.("m", 1:5),
@@ -42,7 +42,13 @@ df = DataFrame(
     value = [1.0, 2.0, 3.0, 4.0, 100.0]
 )
 ft = ForecastTable(df; task_id_cols = [:location])
-combine(ft, TrimmedMean(; fraction = 0.2))
+ens = combine(ft, TrimmedMean(; fraction = 0.2))
+DataFrame(ens).value
+
+# output
+
+1-element Vector{Float64}:
+ 3.0
 ```
 """
 struct TrimmedMean <: UnfittedMethod

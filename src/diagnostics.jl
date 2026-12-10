@@ -21,9 +21,13 @@ per-quantile weights it returns a `DataFrame` (`output_type_id`,
 
 # Example
 
-```@example
+```jldoctest
 using ForecastEnsembles
 effective_num_models([0.6, 0.3, 0.1])
+
+# output
+
+2.1739130434782603
 ```
 """
 function effective_num_models(w::AbstractVector{<:Real})
@@ -58,7 +62,7 @@ interleave unrelated weight series.
 
 # Example
 
-```@example
+```jldoctest
 using ForecastEnsembles, DataFrames
 trajectory = DataFrame(
     model_id = repeat(["m1", "m2"], inner = 2),
@@ -69,6 +73,15 @@ fitted = FittedHedge(
     DataFrame(model_id = ["m1", "m2"], weight = [0.7, 0.3]), ["m1", "m2"],
     trajectory, :t)
 weight_stability(fitted)
+
+# output
+
+2×2 DataFrame
+ Row │ model_id  total_variation
+     │ String    Float64
+─────┼───────────────────────────
+   1 │ m1                    0.2
+   2 │ m2                    0.2
 ```
 """
 function weight_stability(m::FittedHedge)

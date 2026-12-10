@@ -289,7 +289,7 @@ the composition path between trained and untrained methods.
   [`FittedQRA`](@ref)) from which per-model weights are extracted.
 
 # Examples
-```@example
+```jldoctest
 using ForecastEnsembles, DataFrames, Random
 rng = MersenneTwister(1)
 T = 20; K = 50
@@ -302,7 +302,14 @@ for (mid, s) in (("m1", (y, r) -> y .+ randn(r, K)), ("m2", (y, r) -> 3 .* randn
     end
 end
 ft = ForecastTable(reduce(vcat, rows); task_id_cols = [:t])
-weights(fit(CRPSStacking(), ft, obs))
+w = weights(fit(CRPSStacking(), ft, obs))
+round.(DataFrame(w).weight; digits = 2)
+
+# output
+
+2-element Vector{Float64}:
+ 1.0
+ 0.0
 ```
 """
 function weights end
