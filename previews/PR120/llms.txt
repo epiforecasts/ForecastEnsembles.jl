@@ -1,0 +1,31 @@
+# ForecastEnsembles.jl
+
+> [
+
+Base URL: https://epiforecasts.github.io/ForecastEnsembles.jl/previews/PR120/
+
+Repository: https://github.com/epiforecasts/ForecastEnsembles.jl. Load only the individual `.md` pages needed for your task, or query live installed docstrings with `@doc ForecastEnsembles.<symbol>`.
+
+### Public API
+
+Full signatures and docstrings live in [Public API](lib/public.md) or via `@doc ForecastEnsembles.<symbol>`.
+
+Public symbols (53): `BLP`, `CDFForecast`, `CRPSStacking`, `EnsembleMethod`, `EnsembleWeights`, `FittedBLP`, `FittedCRPSStacking`, `FittedHedge`, `FittedInverseScore`, `FittedPartialPooling`, `FittedQRA`, `FittedStacking`, `Forecast`, `ForecastSet`, `ForecastTable`, `ForecastTarget`, `Hedge`, `InverseScore`, `LinearPool`, `LogarithmicPool`, `MeanForecast`, `MedianForecast`, `MixtureEnsemble`, `ModelForecast`, `PMFForecast`, `PartialPooling`, `QRA`, `QuantileEnsemble`, `QuantileForecast`, `SampleForecast`, `Stacking`, `TrainedMethod`, `TrimmedMean`, `UnfittedMethod`, `Windowed`, `backtest`, `combine`, `distribution`, `effective_num_models`, `filter_models`, `filter_tasks`, `fit`, `model_ids`, `models`, `n_dims`, `output_type`, `quantiles`, `register!`, `samples`, `targets`, `task_id_cols`, `weight_stability`, `weights`.
+
+## Overview
+
+- [Home](index.md): [
+- [Methods](methods.md): Every method operates on a [`ForecastTable`](/lib/public#ForecastEnsembles.ForecastTable): a hubverse-aligned long format frame with required columns `model_id`, `output_type`, `output_type_id`, `value`, plus task-id columns.
+- [Worked example](example.md): This page runs every combination operation and weight estimator in the package.
+- [Extending](extending.md): Everything in `ForecastEnsembles.jl` hangs off a small contract.
+- [Roadmap](roadmap.md): Planned work, organised around the two axes (combination operations and weighting schemes) plus the workflow and ecosystem pieces.
+
+## Getting started
+
+- [Overview](getting-started/index.md): `ForecastEnsembles.jl` combines several probabilistic forecasts of the same target into one.
+
+## API reference
+
+- [Public API](lib/public.md): Full public API reference for ForecastEnsembles.jl.
+- [Internal API](lib/internals.md): Internal implementation documentation for ForecastEnsembles.jl.
+
