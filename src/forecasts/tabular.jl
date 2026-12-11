@@ -1,10 +1,5 @@
-# The only file of the forecast types that knows about DataFrames: conversion
-# to and from the hubverse long format (`model_id`, task-id columns,
-# `output_type`, `output_type_id`, `value`).
-
 const _LONG_FORMAT_COLS = (:output_type, :output_type_id, :value)
 
-# `output_type_id` of the point-forecast types, which have none.
 _long_rows(f::MeanForecast) = (:mean, [missing], [f.value])
 _long_rows(f::MedianForecast) = (:median, [missing], [f.value])
 _long_rows(f::QuantileForecast) = (:quantile, f.levels, f.values)

@@ -1,9 +1,7 @@
 """
     Forecast
 
-Abstract supertype of the array-backed forecast of one model for one target.
-Each concrete type stores one output type of the hubverse vocabulary.
-"""
+Abstract supertype of the array-backed forecast of one model for one target."""
 abstract type Forecast end
 
 function _check_finite(x, what)
@@ -128,7 +126,7 @@ end
     ForecastTarget(; ids...)
 
 The task identifiers (for example location, horizon and target date) that
-define what is being forecast. Two targets are equal when their identifiers are.
+define what is being forecast.
 """
 struct ForecastTarget
     ids::NamedTuple

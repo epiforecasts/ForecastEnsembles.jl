@@ -2,9 +2,8 @@
     ForecastSet()
 
 A collection of [`ModelForecast`](@ref)s with at most one forecast per model and
-target. Every target in a set must carry the same identifier names. Forecasts
-are kept in the order they were registered. The `entries` field holds the
-forecasts and `index` maps each model and target to its position there.
+target, kept in registration order. Every target must carry the same identifier
+names.
 
 # Examples
 
