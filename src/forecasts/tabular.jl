@@ -40,6 +40,7 @@ columns. `task_id_cols` defaults to every other column. Rows sharing a model,
 target and output type form one forecast, ordered by `output_type_id`; sample
 draws are renumbered from one on writing. Missing or non-finite values, and
 repeated `output_type_id` values within a forecast, raise an `ArgumentError`.
+The result fills the `entries` and `index` fields of [`ForecastSet`](@ref).
 """
 function ForecastSet(
         df::AbstractDataFrame;

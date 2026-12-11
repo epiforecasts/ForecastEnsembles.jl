@@ -122,7 +122,8 @@ end
     for p in parts
         p.model_id .= p.model_id .* string(p.output_type[1])
     end
-    df = shuffle(rng, reduce(vcat, parts))
+    all_rows = reduce(vcat, parts)
+    df = all_rows[shuffle(rng, 1:nrow(all_rows)), :]
     out = DataFrame(ForecastSet(df))
     cols = sort(names(df))
     @test isequal(sort(select(df, cols), cols), sort(select(out, cols), cols))

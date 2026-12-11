@@ -5,6 +5,11 @@ A collection of [`ModelForecast`](@ref)s with at most one forecast per model and
 target, kept in registration order. Every target must carry the same identifier
 names.
 
+# Fields
+
+- `entries`: the forecasts, in registration order.
+- `index`: maps each model name and target to its position in `entries`.
+
 # Examples
 
 ```julia
