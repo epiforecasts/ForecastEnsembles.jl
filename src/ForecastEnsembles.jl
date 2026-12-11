@@ -2,7 +2,7 @@ module ForecastEnsembles
 
 using DataFrames: DataFrames, AbstractDataFrame, DataFrame, Not, innerjoin,
                   leftjoin, nrow, rename!, select!, unstack
-using Distributions: Normal, Beta, fit_mle, params
+using Distributions: Normal, Beta, DiscreteNonParametric, fit_mle, params
 using HiGHS: HiGHS
 using JuMP: JuMP, @constraint, @objective, @variable, AffExpr, MOI, Model,
             add_to_expression!, optimize!, set_silent, termination_status, value
@@ -51,7 +51,26 @@ export ForecastTable,
        weights,
        backtest,
        effective_num_models,
-       weight_stability
+       weight_stability,
+       Forecast,
+       SampleForecast,
+       QuantileForecast,
+       CDFForecast,
+       PMFForecast,
+       MeanForecast,
+       MedianForecast,
+       ForecastTarget,
+       ModelForecast,
+       ForecastSet,
+       register!,
+       filter_tasks,
+       filter_models,
+       samples,
+       quantiles,
+       distribution,
+       n_dims,
+       models,
+       targets
 
 include("output_types.jl")
 include("forecast_table.jl")
@@ -72,5 +91,6 @@ include("diagnostics.jl")
 include("backtest.jl")
 include("windowed.jl")
 include("interop.jl")
+include("forecasts/forecasts.jl")
 
 end # module
