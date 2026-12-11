@@ -12,7 +12,7 @@ function _long_rows(f::SampleForecast)
     return (:sample, collect(1:size(f.samples, 1)), vec(f.samples))
 end
 
-# Drops the `Missing` or `Any` element type a mixed-type column carries.
+# Drops the `Missing` or `Any` element type of a mixed-type column.
 _narrow(x) = identity.(Vector{Any}(x))
 
 function _forecast(output_type::Symbol, ids, values)

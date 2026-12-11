@@ -37,7 +37,7 @@ samples(f::SampleForecast) = f.samples
 """
     distribution(f::Forecast) -> UnivariateDistribution
 
-A discrete distribution carrying the mass of a univariate forecast: the draws
+A discrete distribution with the mass of a univariate forecast: the draws
 with equal weight, the quantile values weighted by the share of probability
 between the midpoints of neighbouring levels, the CDF increments at the
 thresholds, or the probabilities on the support. Point forecasts and
@@ -87,7 +87,7 @@ end
 
 The quantiles of `f` at `levels`: a vector for a univariate forecast, a
 `length(levels) × n_dims` matrix for a multivariate one. A
-[`QuantileForecast`](@ref) only holds its own levels, and `quantiles(f)` returns its
+[`QuantileForecast`](@ref) holds only its own levels; `quantiles(f)` returns its
 values.
 
 # Arguments
@@ -124,7 +124,7 @@ quantiles(f::Forecast, levels) = quantile.(Ref(distribution(f)), levels)
 
 The cumulative distribution function of `f` at `x`: the share of draws at or
 below `x` for a [`SampleForecast`](@ref) (one value per dimension), and a step
-function for the other types that carry a distribution.
+function for the other types that have a distribution.
 """
 function cdf(f::SampleForecast, x::Real)
     n_dims(f) == 1 ? mean(<=(x), f.samples) :
